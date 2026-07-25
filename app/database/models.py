@@ -99,6 +99,8 @@ class JobRecord(Base):
 
     status: Mapped[str] = mapped_column(String(20), nullable=False, default="ACTIVE")
 
+    content_hash: Mapped[str] = mapped_column(String(64), nullable=False, server_default="")
+
     company: Mapped["Company"] = relationship(back_populates="jobs")
 
 
@@ -138,3 +140,23 @@ class ScanHistoryRecord(Base):
     status: Mapped[str] = mapped_column(String, nullable=False)
 
     company: Mapped["Company"] = relationship(back_populates="scan_history")
+
+# new model, after ScanHistoryRecord:
+class NotificationLog(Base):
+    """Records which notification keys have already been sent, for dedup."""
+
+    __tablename__ = "notification_log"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+
+    notification_key: Mapped[str] = mapped_column(String(512), nullable=False, unique=True)
+
+    job_id: Mapped[int | None] = mapped_column(
+        ForeignKey("jobs.id", ondelete="SET NULL"), nullable=True
+    )
+
+    sent_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True),
+        nullable=False,
+        default=lambda: datetime.now(timezone.utc),
+    )

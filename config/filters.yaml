@@ -1,32 +1,109 @@
 filters:
   include_keywords:
-    - python
+    # Job Titles
+    - software engineer
+    - software developer
+    - software engineering
+    - swe 
     - backend
+    - back-end
+    - frontend
+    - front-end
+    - full stack
+    - full-stack
+    - web developer
+    - application developer
+    - systems engineer
+    - platform engineer
+    - cloud engineer
+    - devops
+    - quality assurance
+    - qa
+    - test engineer
+    - automation engineer
+    - embedded
+    - networking
+
+    # Programming Languages
+    - python
     - java
-    - engineer
-    - c/c++
-    - software
-    - developer
-    - technical 
-    - full stack 
+    - c
+    - c++
+    - javascript
+
+    # Frameworks & Technologies
+    - react
+    - spring
+    - spring boot
+    - node
+    - express
+    - sql
+    - postgresql
+    - mongodb
+    - redis
+    - docker
+    - kubernetes
+    - terraform
+    - aws
+    - linux
+    - git
+    - api
+    - rest
+
+    # AI / Data
+    - ai
+    - data engineer
+    - data analyst
+
   exclude_keywords:
     - senior
+    - sr
+    - staff
+    - principal
     - manager
     - director
     - lead
+    - architect
+    - executive
+    - vice president
+    - vp
+    - recruiter
+    - consultant
+
   locations:
-    - Toronto
     - Canada
+    - Ontario
     - Ottawa
+    - Toronto
+    - Waterloo
+    - Kanata
     - Montreal
+    - Vancouver
+    - Calgary
+    - Edmonton
+    - Remote
+
   remote: false
+
   intern_keywords:
     - intern
     - internship
+    - co-op
     - coop
+    - co op
+    - student
+    - undergraduate
+    - university
+    - campus
+    - early talent
+
   new_grad_keywords:
     - new grad
+    - new graduate
     - graduate
+    - graduate program
+    - university graduate
+    - entry program
+    - early career
+
   junior_keywords:
-    - junior
-    - entry level

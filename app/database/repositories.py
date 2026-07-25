@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import hashlib
 from dataclasses import dataclass
 from datetime import datetime, timezone
 from logging import Logger, getLogger
@@ -12,7 +13,7 @@ from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
 from app.database.exceptions import RepositoryError
-from app.database.models import Company, JobRecord, ScanHistoryRecord
+from app.database.models import Company, JobRecord, NotificationLog, ScanHistoryRecord
 
 
 @dataclass(frozen=True, slots=True)
@@ -68,10 +69,16 @@ class JobSaveResult:
 
     record: JobRecord
     is_new: bool
+    is_changed: bool = False
 
 
 class JobRepository:
     """Repository for job persistence and duplicate detection."""
+
+    _HASH_FIELDS = (
+        "title", "location", "department", "employment_type",
+        "remote", "salary", "description",
+    )
 
     def __init__(self, session: Session, logger: Logger | None = None) -> None:
         self.session = session
@@ -80,21 +87,32 @@ class JobRepository:
     def save(self, job: object, company_id: int) -> JobSaveResult:
         job_id = self._get_required_text(job, "job_id")
         existing = self.get_by_job_id(company_id, job_id)
-
         now = datetime.now(timezone.utc)
 
+        payload = self._serialize_payload(job, company_id=company_id, timestamp=now)
+        content_hash = self._compute_content_hash(payload)
+        payload["content_hash"] = content_hash
+
         if existing is not None:
-            # Seen again on this scan — refresh last_seen so we can tell
-            # active postings from ones that have stopped appearing.
+            # Seen again on this scan — refresh last_seen, and if the
+            # content changed since we last saw it, update the stored
+            # fields and hash so future comparisons are against current data.
+            is_changed = existing.content_hash != content_hash
             existing.last_seen = now
+            if is_changed:
+                for field_name in self._HASH_FIELDS:
+                    setattr(existing, field_name, payload[field_name])
+                existing.content_hash = content_hash
+
             try:
                 self.session.flush()
+                self.session.commit()
             except Exception as exc:
                 self.session.rollback()
                 raise RepositoryError(f"Failed to update job {job_id}") from exc
-            return JobSaveResult(record=existing, is_new=False)
 
-        payload = self._serialize_payload(job, company_id=company_id, timestamp=now)
+            return JobSaveResult(record=existing, is_new=False, is_changed=is_changed)
+
         record = JobRecord(**payload)
 
         try:
@@ -104,7 +122,7 @@ class JobRepository:
             self.session.rollback()
             existing = self.get_by_job_id(company_id, job_id)
             if existing is not None:
-                return JobSaveResult(record=existing, is_new=False)
+                return JobSaveResult(record=existing, is_new=False, is_changed=False)
             raise RepositoryError(f"Failed to save job {job_id}") from exc
         except Exception as exc:
             self.session.rollback()
@@ -114,7 +132,7 @@ class JobRepository:
             "new_job_saved",
             extra={"job_id": record.job_id, "company_id": record.company_id, "is_new": True},
         )
-        return JobSaveResult(record=record, is_new=True)
+        return JobSaveResult(record=record, is_new=True, is_changed=False)
 
     def get_by_job_id(self, company_id: int, job_id: str) -> JobRecord | None:
         statement = select(JobRecord).where(
@@ -122,6 +140,10 @@ class JobRepository:
             JobRecord.job_id == job_id,
         )
         return self.session.execute(statement).scalar_one_or_none()
+
+    def _compute_content_hash(self, payload: dict[str, Any]) -> str:
+        canonical = "|".join(str(payload.get(f) or "") for f in self._HASH_FIELDS)
+        return hashlib.sha256(canonical.encode("utf-8")).hexdigest()
 
     def _serialize_payload(
         self, job: object, *, company_id: int, timestamp: datetime
@@ -171,6 +193,32 @@ class JobRepository:
         if isinstance(value, datetime):
             return value if value.tzinfo else value.replace(tzinfo=timezone.utc)
         return None
+
+
+class NotificationLogRepository:
+    """Tracks which notification keys have already been sent, for dedup."""
+
+    def __init__(self, session: Session, logger: Logger | None = None) -> None:
+        self.session = session
+        self.logger = logger or getLogger(__name__)
+
+    def is_sent(self, notification_key: str) -> bool:
+        statement = select(NotificationLog.id).where(
+            NotificationLog.notification_key == notification_key
+        )
+        return self.session.execute(statement).scalar_one_or_none() is not None
+
+    def mark_sent(self, notification_key: str, job_id: int | None = None) -> None:
+        record = NotificationLog(notification_key=notification_key, job_id=job_id)
+        try:
+            self.session.add(record)
+            self.session.commit()
+        except IntegrityError:
+            # Already recorded — e.g. a concurrent run beat us to it.
+            self.session.rollback()
+        except Exception as exc:
+            self.session.rollback()
+            raise RepositoryError("Failed to record notification") from exc
 
 
 @dataclass(frozen=True, slots=True)

@@ -13,3 +13,23 @@ companies:
   - name: TMX 
     scanner: workday 
     url: https://tmx.wd3.myworkdayjobs.com/wday/cxs/tmx/TMX_Careers/jobs
+    
+  - name: APTIV
+    scanner: workday 
+    url: https://aptiv.wd5.myworkdayjobs.com/wday/cxs/aptiv/APTIV_CAREERS/jobs
+  
+  - name: Aviva 
+    scanner: workday
+    url: https://aviva.wd1.myworkdayjobs.com/wday/cxs/aviva/External/jobs
+
+  - name: Motorola 
+    scanner: workday 
+    url: https://motorolasolutions.wd5.myworkdayjobs.com/wday/cxs/motorolasolutions/Careers/jobs 
+
+  - name: Sunlife 
+    scanner: workday 
+    url: https://sunlife.wd3.myworkdayjobs.com/wday/cxs/sunlife/Campus/jobs
+
+  - name: Rakuten 
+    scanner: workday 
+    url: https://rakuten.wd1.myworkdayjobs.com/wday/cxs/rakuten/Kobo/jobs
