@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-16"?>
+<Task version="1.4" xmlns="http://schemas.microsoft.com/windows/2004/02/mit/task">
+  <RegistrationInfo>
+    <Description>Runs JobUpdater's scheduler process (scan-and-notify on an interval) at logon.</Description>
+  </RegistrationInfo>
+  <Triggers>
+    <LogonTrigger>
+      <Enabled>true</Enabled>
+      <!-- Fires whenever you log into this Windows account. Since
+           scheduler.py itself schedules the recurring interval internally
+           (SCAN_INTERVAL_MINUTES), this trigger only needs to fire once per
+           logon/reboot to get the long-lived process started. -->
+    </LogonTrigger>
+  </Triggers>
+  <Principals>
+    <Principal id="Author">
+      <LogonType>InteractiveToken</LogonType>
+      <RunLevel>LeastPrivilege</RunLevel>
+    </Principal>
+  </Principals>
+  <Settings>
+    <MultipleInstancesPolicy>IgnoreNew</MultipleInstancesPolicy>
+    <!-- IgnoreNew: if the task is somehow triggered twice (e.g. quick logoff/
+         logon), don't launch a second scheduler process -- APScheduler's own
+         max_instances only prevents overlapping *scans*, not overlapping
+         *processes*, so this is the process-level equivalent. -->
+    <DisallowStartIfOnBatteries>false</DisallowStartIfOnBatteries>
+    <StopIfGoingOnBatteries>false</StopIfGoingOnBatteries>
+    <AllowHardTerminate>true</AllowHardTerminate>
+    <StartWhenAvailable>true</StartWhenAvailable>
+    <RunOnlyIfNetworkAvailable>false</RunOnlyIfNetworkAvailable>
+    <IdleSettings>
+      <StopOnIdleEnd>false</StopOnIdleEnd>
+      <RestartOnIdle>false</RestartOnIdle>
+    </IdleSettings>
+    <AllowStartOnDemand>true</AllowStartOnDemand>
+    <Enabled>true</Enabled>
+    <Hidden>false</Hidden>
+    <RunOnlyIfIdle>false</RunOnlyIfIdle>
+    <WakeToRun>false</WakeToRun>
+    <ExecutionTimeLimit>PT0S</ExecutionTimeLimit>
+    <!-- PT0S = no time limit; this is a long-lived process, not a one-shot
+         job, so Task Scheduler must not kill it after some default timeout. -->
+    <Priority>7</Priority>
+    <RestartOnFailure>
+      <Interval>PT1M</Interval>
+      <Count>3</Count>
+      <!-- If the process itself crashes (not a scan failure -- those are
+           already caught inside scheduled_scan_job), retry a few times
+           before giving up, in case it was a transient issue (e.g. DB not
+           reachable yet right after logon). -->
+    </RestartOnFailure>
+  </Settings>
+  <Actions Context="Author">
+    <Exec>
+      <Command>E:\Coding\JobUpdater\run_scheduler.bat</Command>
+      <WorkingDirectory>E:\Coding\JobUpdater</WorkingDirectory>
+    </Exec>
+  </Actions>
+</Task>

@@ -46,8 +46,9 @@ class ScanSummary:
     filtered_jobs: list
 
 
-def parse_args() -> argparse.Namespace:
-    """Parse CLI arguments."""
+def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
+    """Parse CLI arguments. Pass argv=[] explicitly (e.g. from the scheduler)
+    to force defaults regardless of the current process's sys.argv."""
     parser = argparse.ArgumentParser(description="Run Career Monitor scanners.")
 
     parser.add_argument("--config", type=Path, default=Path("config/companies.yaml"))
@@ -60,7 +61,8 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--page-size", type=int, default=20)
     parser.add_argument("--timeout", type=float, default=30.0)
 
-    return parser.parse_args()
+    return parser.parse_args(argv)
+
 
 
 def _build_notification(record, *, company_name: str, kind: str) -> Notification:

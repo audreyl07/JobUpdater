@@ -33,3 +33,31 @@ companies:
   - name: Rakuten 
     scanner: workday 
     url: https://rakuten.wd1.myworkdayjobs.com/wday/cxs/rakuten/Kobo/jobs
+  
+  - name: Fidelity 
+    scanner: workday 
+    url: https://fil.wd3.myworkdayjobs.com/wday/cxs/fil/fidelitycanada/
+  
+  - name: BMO 
+    scanner: workday 
+    url: https://bmo.wd3.myworkdayjobs.com/wday/cxs/bmo/External/jobs
+
+  - name: CPP Investments 
+    scanner: workday 
+    url: https://cppib.wd10.myworkdayjobs.com/wday/cxs/cppib/cppinvestments/jobs
+
+  - name: CAE  
+    scanner: workday 
+    url: https://cae.wd3.myworkdayjobs.com/wday/cxs/cae/career/userprofile
+  
+  - name: Harris Computer 
+    scanner: workday 
+    url: https://harriscomputer.wd3.myworkdayjobs.com/wday/cxs/harriscomputer/1/jobs
+  
+  - name: Hitachi 
+    scanner: workday
+    url: https://hitachi.wd1.myworkdayjobs.com/wday/cxs/hitachi/hitachi/jobs
+
+  - name: BDO 
+    scanner: workday
+    url: https://bdo.wd3.myworkdayjobs.com/wday/cxs/bdo/BDO/jobs
