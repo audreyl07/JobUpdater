@@ -7,6 +7,7 @@ from dataclasses import dataclass, field
 from html import unescape
 from typing import Any, Iterable
 from urllib.parse import quote, urlparse
+from app.scanners.base import DataSource
 
 import httpx
 
@@ -122,6 +123,7 @@ class WorkdayDiscovery:
                 },
             },
         )()
+    
 
 def _warm_up_session(self, parsed) -> None:
     """Visit the human-facing career page first so Workday sets session cookies."""

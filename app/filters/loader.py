@@ -66,7 +66,6 @@ class FilterConfigLoader:
                 "include_keywords",
                 "exclude_keywords",
                 "locations",
-                "employment_types",
                 "companies",
                 "remote",
                 "intern_keywords",
@@ -87,10 +86,6 @@ class FilterConfigLoader:
         locations = self._read_string_sequence(
             filters_section.get("locations"),
             context="filters.locations",
-        )
-        employment_types = self._read_string_sequence(
-            filters_section.get("employment_types"),
-            context="filters.employment_types",
         )
 
         intern_keywords = self._read_string_sequence(
@@ -139,7 +134,6 @@ class FilterConfigLoader:
             include_keywords=include_keywords,
             exclude_keywords=exclude_keywords,
             locations=locations,
-            employment_types=employment_types,
             companies=company_config,
             intern_keywords=intern_keywords,
             new_grad_keywords=new_grad_keywords,

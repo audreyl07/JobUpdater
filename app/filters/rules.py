@@ -97,26 +97,6 @@ class LocationRule(TextRule):
 
         return any(self._contains_keyword(location, item) for item in self._locations)
 
-
-class EmploymentTypeRule(TextRule):
-    """Keep jobs whose employment type contains one of the allowed types."""
-
-    def __init__(self, employment_types: tuple[str, ...]) -> None:
-        self._employment_types = employment_types
-
-    def matches(self, job: Any) -> bool:
-        if not self._employment_types:
-            return True
-
-        employment_type = self._job_text(job, ("employment_type",))
-        if not employment_type:
-            return False
-
-        return any(
-            self._contains_keyword(employment_type, item) for item in self._employment_types
-        )
-
-
 class CompanyRule(TextRule):
     """Keep jobs whose company matches one of the allowed companies."""
 
@@ -183,7 +163,6 @@ def build_default_rules(config: FilterConfig) -> tuple[BaseRule, ...]:
     return (
         CompanyRule(config.companies),
         LocationRule(config.locations),
-        EmploymentTypeRule(config.employment_types),
         KeywordIncludeRule(config.include_keywords),
         KeywordExcludeRule(config.exclude_keywords),
         ExperienceLevelRule(

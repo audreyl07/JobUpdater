@@ -19,7 +19,6 @@ class FilterConfig:
     include_keywords: tuple[str, ...] = ()
     exclude_keywords: tuple[str, ...] = ()
     locations: tuple[str, ...] = ()
-    employment_types: tuple[str, ...] = ()
     companies: CompanyFilterConfig = field(default_factory=CompanyFilterConfig)
     intern_keywords: tuple[str, ...] = ()
     new_grad_keywords: tuple[str, ...] = ()

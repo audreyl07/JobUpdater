@@ -37,7 +37,6 @@ class FilterConfigLoader:
             include_keywords=self._parse_string_list(filters.get("include_keywords"), "include_keywords"),
             exclude_keywords=self._parse_string_list(filters.get("exclude_keywords"), "exclude_keywords"),
             locations=self._parse_string_list(filters.get("locations"), "locations"),
-            employment_types=self._parse_string_list(filters.get("employment_types"), "employment_types"),
             intern_keywords=self._parse_string_list(filters.get("intern_keywords"), "intern_keywords"),
             new_grad_keywords=self._parse_string_list(filters.get("new_grad_keywords"), "new_grad_keywords"),
             junior_keywords=self._parse_string_list(filters.get("junior_keywords"), "junior_keywords"),

@@ -168,7 +168,6 @@ class CareerMonitorService:
         company = self._get_text(job, "company")
         location = self._get_text(job, "location")
         url = self._get_text(job, "url")
-        employment_type = self._get_text(job, "employment_type")
         source = self._get_text(job, "source")
         job_id = self._get_text(job, "job_id")
 
@@ -177,8 +176,6 @@ class CareerMonitorService:
             metadata["company"] = company
         if location:
             metadata["location"] = location
-        if employment_type:
-            metadata["employment_type"] = employment_type
         if source:
             metadata["source"] = source
 

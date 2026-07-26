@@ -45,14 +45,6 @@ class FilterEngine:
         if self.rules.locations and not self._field_contains_any(job, "location", self.rules.locations):
             return False
 
-        if self.rules.employment_types and not self._field_contains_any(
-            job, "employment_type", self.rules.employment_types
-        ):
-            return False
-
-        if self.rules.remote is not None and not self._matches_remote(job, self.rules.remote):
-            return False
-
         seniority_groups: Sequence[tuple[str, tuple[str, ...]]] = (
             ("intern_keywords", self.rules.intern_keywords),
             ("new_grad_keywords", self.rules.new_grad_keywords),
@@ -69,7 +61,6 @@ class FilterEngine:
         parts = [
             self._get_text_field(job, "title"),
             self._get_text_field(job, "location"),
-            self._get_text_field(job, "employment_type"),
             self._get_text_field(job, "description"),
             self._get_text_field(job, "company"),
         ]

@@ -73,8 +73,6 @@ def _build_notification(record, *, company_name: str, kind: str) -> Notification
         "Company": company_name,
         "Location": location,
     }
-    if record.employment_type:
-        metadata["Employment Type"] = record.employment_type
     if record.remote is not None:
         metadata["Remote"] = "Yes" if record.remote else "No"
 

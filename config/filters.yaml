@@ -1,10 +1,12 @@
 filters:
   include_keywords:
-    # Job Titles
+    # ===========================
+    # Software Engineering Titles
+    # ===========================
     - software engineer
     - software developer
     - software engineering
-    - swe 
+    - swe
     - backend
     - back-end
     - frontend
@@ -17,73 +19,176 @@ filters:
     - platform engineer
     - cloud engineer
     - devops
-    - quality assurance
+    - site reliability engineer
+    - sre
     - qa
+    - quality assurance
+    - software test
     - test engineer
     - automation engineer
     - embedded
+    - firmware
     - networking
+    - network engineer
 
+    # ===========================
+    # Business & Data Analysis
+    # ===========================
+    - business analyst
+    - business systems analyst
+    - business intelligence
+    - business intelligence analyst
+    - bi analyst
+    - data analyst
+    - analytics analyst
+    - reporting analyst
+    - operations analyst
+    - product analyst
+    - marketing analyst
+    - financial analyst
+    - risk analyst
+
+    # ===========================
     # Programming Languages
+    # ===========================
     - python
     - java
     - c
     - c++
     - javascript
+    - typescript
+    - r
 
+    # ===========================
     # Frameworks & Technologies
+    # ===========================
     - react
-    - spring
-    - spring boot
     - node
     - express
+    - spring
+    - spring boot
+    - flask
+    - fastapi
+
+    # ===========================
+    # Databases
+    # ===========================
     - sql
+    - mysql
     - postgresql
-    - mongodb
+    - sql server
     - redis
-    - docker
-    - kubernetes
-    - terraform
+
+    # ===========================
+    # Cloud & DevOps
+    # ===========================
     - aws
+    - google cloud
+    - docker
     - linux
     - git
+    - github
+    - ci/cd
+    - jenkins
+    - github actions
+
+    # ===========================
+    # APIs
+    # ===========================
     - api
     - rest
+    - rest api
+    - microservices
 
-    # AI / Data
+    # ===========================
+    # Data & Analytics
+    # ===========================
+    - excel
+    - power bi
+    - tableau
+    - pandas
+    - statistics
+    - analytics
+    - dashboards
+    - visualization
+    - reporting
+    - data warehouse
+    - redshift
+    - machine learning
     - ai
-    - data engineer
-    - data analyst
 
   exclude_keywords:
+    # Seniority
     - senior
     - sr
     - staff
     - principal
-    - manager
-    - director
-    - lead
-    - architect
+    - distinguished
     - executive
     - vice president
     - vp
+    - chief
+    - head of
+
+    # Leadership
+    - manager
+    - director
+    - lead
+    - team lead
+    - technical lead
+    - engineering manager
+
+    # Specialized
+    - architect
+    - solution architect
+    - enterprise architect
+    - accountant 
+    - recruitment 
+
+    # Recruiting / Sales
     - recruiter
+    - recruiting
     - consultant
+    - sales
+    - account executive
 
   locations:
     - Canada
+    - Remote
     - Ontario
+    - British Columbia
+    - Alberta
+    - Quebec
+
+    # Ontario
     - Ottawa
     - Toronto
+    - Mississauga
+    - Brampton
+    - Markham
     - Waterloo
-    - Kanata
+    - Kitchener
+    - Guelph
+    - Hamilton
+    - London
+
+    # Quebec
     - Montreal
+    - Quebec City
+
+    # Western Canada
     - Vancouver
+    - Burnaby
+    - Richmond
+    - Surrey
     - Calgary
     - Edmonton
-    - Remote
+    - Victoria
 
-  remote: false
+    # International (optional)
+    - Hong Kong
+
+  remote: false 
 
   intern_keywords:
     - intern
@@ -96,14 +201,22 @@ filters:
     - university
     - campus
     - early talent
+    - internship program
+    - summer intern
 
   new_grad_keywords:
     - new grad
     - new graduate
     - graduate
     - graduate program
+    - graduate analyst
     - university graduate
+    - recent graduate
     - entry program
     - early career
 
   junior_keywords:
+    - junior
+    - jr
+    - entry level
+    - entry-level

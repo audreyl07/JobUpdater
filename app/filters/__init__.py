@@ -12,7 +12,6 @@ from .models import CompanyFilterConfig, FilterConfig
 from .rules import (
     BaseRule,
     CompanyRule,
-    EmploymentTypeRule,
     KeywordExcludeRule,
     KeywordIncludeRule,
     LocationRule,
@@ -23,7 +22,6 @@ __all__ = [
     "BaseRule",
     "CompanyFilterConfig",
     "CompanyRule",
-    "EmploymentTypeRule",
     "FilterConfig",
     "FilterConfigLoader",
     "FilterEngine",
